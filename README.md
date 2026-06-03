@@ -5,11 +5,8 @@ Artificial Neural Networks & Machine Learning Based Sentiment Analysis System
 Developed By:
 Muhammad Saad Malik
 
-University:
-SZABIST Islamabad
 
-Course:
-Artificial Neural Networks & Machine Learning Lab
+Artificial Neural Networks & Machine Learning 
 
 ---
 

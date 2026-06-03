@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+```
+<title>Sentiment Categories</title>
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='styles.css') }}">
+```
+
+</head>
+
+<body>
+
+```
+<div class="navbar">
+
+    <div class="logo">
+
+        SentimentIQ
+
+    </div>
+
+    <div class="nav-links">
+
+        <a href="/">Home</a>
+
+        <a href="/dashboard">
+            Dashboard
+        </a>
+
+        <a href="/libraries">
+            Libraries
+        </a>
+
+        <a href="/detail">
+            Details
+        </a>
+
+        <a href="/about">
+            About
+        </a>
+        <a href="/model-comparison">
+          Comparison
+        </a>
+    </div>
+
+</div>
+
+<div class="content-box">
+
+    <h2>
+
+        Dataset Sentiment Categories
+
+    </h2>
+
+    <p style="text-align:center;">
+
+        Real reviews extracted from the training dataset.
+
+    </p>
+
+</div>
+
+<div class="content-box">
+
+    <h2>
+
+        Positive Reviews
+
+    </h2>
+
+    {% for review in positive_reviews %}
+
+    <div class="library-card positive-card">
+
+        <h3>
+
+            Positive
+
+        </h3>
+
+        <p>
+
+            {{ review }}
+
+        </p>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+<div class="content-box">
+
+    <h2>
+
+        Negative Reviews
+
+    </h2>
+
+    {% for review in negative_reviews %}
+
+    <div class="library-card negative-card">
+
+        <h3>
+
+            Negative
+
+        </h3>
+
+        <p>
+
+            {{ review }}
+
+        </p>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+<div class="content-box">
+
+    <h2>
+
+        Neutral Reviews
+
+    </h2>
+
+    {% for review in neutral_reviews %}
+
+    <div class="library-card neutral-card">
+
+        <h3>
+
+            Neutral
+
+        </h3>
+
+        <p>
+
+            {{ review }}
+
+        </p>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+<div class="content-box">
+
+    <h2>
+
+        Suggestions Found
+
+    </h2>
+
+    {% if suggestion_reviews|length > 0 %}
+
+        {% for review in suggestion_reviews %}
+
+        <div class="library-card suggestion-card">
+
+            <h3>
+
+                Suggestion
+
+            </h3>
+
+            <p>
+
+                {{ review }}
+
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+    <div class="library-card">
+
+        <p>
+
+            No suggestions detected in sampled reviews.
+
+        </p>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+<div class="content-box">
+
+    <h2>
+
+        Complaints Found
+
+    </h2>
+
+    {% if complaint_reviews|length > 0 %}
+
+        {% for review in complaint_reviews %}
+
+        <div class="library-card complaint-card">
+
+            <h3>
+
+                Complaint
+
+            </h3>
+
+            <p>
+
+                {{ review }}
+
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+    <div class="library-card">
+
+        <p>
+
+            No complaints detected in sampled reviews.
+
+        </p>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+<div class="content-box">
+
+    <h2>
+
+        Category Summary
+
+    </h2>
+
+    <div class="library-card">
+
+        <h3>
+
+            Positive Sentiment
+
+        </h3>
+
+        <p>
+
+            Reviews expressing satisfaction,
+            happiness, appreciation,
+            recommendation and praise.
+
+        </p>
+
+    </div>
+
+    <div class="library-card">
+
+        <h3>
+
+            Negative Sentiment
+
+        </h3>
+
+        <p>
+
+            Reviews expressing disappointment,
+            frustration, criticism or complaints.
+
+        </p>
+
+    </div>
+
+    <div class="library-card">
+
+        <h3>
+
+            Neutral Sentiment
+
+        </h3>
+
+        <p>
+
+            Reviews that are informative
+            without a clear emotional tone.
+
+        </p>
+
+    </div>
+
+</div>
+
+<footer>
+
+    <p>
+
+        Muhammad Saad Malik
+
+    </p>
+
+    <p>
+
+        SentimentIQ
+
+    </p>
+
+    <p>
+
+        Artificial Neural Networks &
+        Machine Learning Project
+
+    </p>
+
+</footer>
+```
+
+</body>
+
+</html>

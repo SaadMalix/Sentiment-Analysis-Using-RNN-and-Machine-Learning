@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+
+<title>Sentiment Analysis</title>
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='styles.css') }}">
+
+
+</head>
+
+<body>
+
+
+<div class="navbar">
+
+    <div class="logo">
+        Sentiment Analysis
+    </div>
+
+    <div class="nav-links">
+
+        <a href="/">Home</a>
+
+        <a href="/dashboard">
+            Dashboard
+        </a>
+
+        <a href="/categories">
+            Categories
+        </a>
+
+        <a href="/libraries">
+            Libraries
+        </a>
+
+        <a href="/detail">
+            Details
+        </a>
+
+        <a href="/about">
+            About
+        </a>
+        <a href="/model-comparison">
+          Comparison
+        </a>
+    </div>
+
+</div>
+
+<div class="content-box">
+
+    <h2>
+        AI Powered Sentiment Analysis
+    </h2>
+
+    <p style="text-align:center;">
+
+        Analyze customer reviews, tweets,
+        product feedback and opinions using
+
+        Machine Learning and
+        Artificial Neural Networks.
+
+    </p>
+
+    <form method="POST"
+          class="sentiment-form">
+
+        <label>
+
+            Enter Review / Tweet
+
+        </label>
+
+       <textarea
+           name="text"
+           placeholder="Enter review, tweet or feedback..."
+           required>{{ request.form.get('text','') }}
+        </textarea>
+
+        <label>
+
+            Select Model
+
+        </label>
+
+        <select name="model">
+
+            <option value="logistic">
+
+                Logistic Regression
+
+            </option>
+
+            <option value="svm">
+
+                Support Vector Machine
+
+            </option>
+
+            <option value="lstm">
+
+                Bi-LSTM Neural Network
+
+            </option>
+
+        </select>
+
+        <button
+            type="submit"
+            class="btn-analyze">
+
+            Analyze Sentiment
+
+        </button>
+
+    </form>
+
+    {% if sentiment %}
+
+    <div class="result-box">
+
+        <h3>
+
+            Prediction Result
+
+        </h3>
+
+        <p>
+
+            <b>Sentiment:</b>
+
+<span class="{{ color }}">
+    {{ sentiment }}
+</span>
+
+        </p>
+
+        <p>
+
+            <b>Confidence:</b>
+
+            {{ confidence }}
+
+        </p>
+
+        <p>
+
+            <b>Category:</b>
+
+            {{ category }}
+
+        </p>
+
+        <p>
+
+            <b>Cleaned Text:</b>
+
+            {{ cleaned_text }}
+
+        </p>
+
+        <p>
+
+            <b>Detected Aspects:</b>
+
+        <h4>
+
+    Aspect Analysis
+
+</h4>
+
+{% if aspects %}
+
+<ul>
+
+{% for aspect, sentiment in aspects.items() %}
+
+<li>
+
+    <b>{{ aspect }}</b>
+
+    →
+
+    {{ sentiment }}
+
+</li>
+
+{% endfor %}
+
+</ul>
+
+{% else %}
+
+<p>
+
+    No aspect detected
+
+</p>
+
+{% endif %}
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+<div class="content-box">
+
+    <h2>
+
+        Project Features
+
+    </h2>
+
+    <div class="library-card">
+
+        <h3>
+
+            Machine Learning
+
+        </h3>
+
+        <p>
+
+            Logistic Regression
+
+            <br>
+
+            Support Vector Machine
+
+        </p>
+
+    </div>
+
+    <div class="library-card">
+
+        <h3>
+
+            Artificial Neural Network
+
+        </h3>
+
+        <p>
+
+            Bidirectional LSTM
+
+        </p>
+
+    </div>
+
+    <div class="library-card">
+
+        <h3>
+
+            Sentiment Classes
+
+        </h3>
+
+        <p>
+
+            Positive
+
+            <br>
+
+            Negative
+
+            <br>
+
+            Neutral
+
+        </p>
+
+    </div>
+
+    <div class="library-card">
+
+        <h3>
+
+            Business Insights
+
+        </h3>
+
+        <p>
+
+            Complaint Detection
+
+            <br>
+
+            Suggestion Detection
+
+            <br>
+
+            Query Detection
+
+            <br>
+
+            Aspect Analysis
+
+        </p>
+
+    </div>
+
+</div>
+
+<div class="watermark">
+
+    Sentiment Analysis
+
+</div>
+
+<footer>
+
+    <p>
+
+        Muhammad Saad Malik
+
+    </p>
+
+    <p>
+
+        Artificial Neural Networks
+        & Machine Learning Project
+
+    </p>
+
+    <p>
+
+        SZABIST Islamabad
+
+    </p>
+</footer>
+</body>
+
+</html>

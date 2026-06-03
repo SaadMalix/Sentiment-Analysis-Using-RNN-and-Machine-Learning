@@ -1,0 +1,13 @@
+venv/
+__pycache__/
+*.pyc
+
+models/
+dataset/
+
+.vscode/
+
+*.keras
+*.h5
+
+.env

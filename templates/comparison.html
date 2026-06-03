@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Model Comparison</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static',
+filename='styles.css') }}">
+
+</head>
+
+<body>
+
+<div class="content-box">
+
+<h2>
+
+Model Comparison
+
+</h2>
+
+<div class="library-card">
+
+<h3>
+
+Logistic Regression
+
+</h3>
+
+<p>
+
+{{ logistic_accuracy }}%
+
+</p>
+
+</div>
+
+<div class="library-card">
+
+<h3>
+
+SVM
+
+</h3>
+
+<p>
+
+{{ svm_accuracy }}%
+
+</p>
+
+</div>
+
+<div class="library-card">
+
+<h3>
+
+Bi-LSTM
+
+</h3>
+
+<p>
+
+{{ lstm_accuracy }}%
+
+</p>
+
+</div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+```
+<title>Analytics Dashboard</title>
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='styles.css') }}">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+```
+
+</head>
+
+<body>
+
+```
+<div class="navbar">
+
+    <div class="logo">
+
+        SentimentIQ
+
+    </div>
+
+    <div class="nav-links">
+
+        <a href="/">Home</a>
+
+        <a href="/categories">
+            Categories
+        </a>
+
+        <a href="/libraries">
+            Libraries
+        </a>
+
+        <a href="/detail">
+            Details
+        </a>
+
+        <a href="/about">
+            About
+        </a>
+        <a href="/model-comparison">
+          Comparison
+        </a>
+    </div>
+
+</div>
+
+<div class="content-box">
+
+    <h2>
+
+        Sentiment Analytics Dashboard
+
+    </h2>
+
+    <p style="text-align:center;">
+
+        Dataset statistics and model performance.
+
+    </p>
+
+</div>
+
+<div class="dashboard-grid">
+
+    <div class="card">
+
+        <h3>
+
+            Total Reviews
+
+        </h3>
+
+        <h1>
+
+            {{ total_reviews }}
+
+        </h1>
+
+    </div>
+
+    <div class="card">
+
+        <h3>
+
+            Positive
+
+        </h3>
+
+        <h1>
+
+            {{ positive_count }}
+
+        </h1>
+
+    </div>
+
+    <div class="card">
+
+        <h3>
+
+            Negative
+
+        </h3>
+
+        <h1>
+
+            {{ negative_count }}
+
+        </h1>
+
+    </div>
+
+    <div class="card">
+
+        <h3>
+
+            Neutral
+
+        </h3>
+
+        <h1>
+
+            {{ neutral_count }}
+
+        </h1>
+
+    </div>
+
+</div>
+
+<div class="content-box">
+
+    <h2>
+
+        Sentiment Distribution
+
+    </h2>
+
+    <canvas id="sentimentChart">
+
+    </canvas>
+
+</div>
+
+<div class="content-box">
+
+    <h2>
+
+        Model Comparison
+
+    </h2>
+
+    <canvas id="modelChart">
+
+    </canvas>
+
+</div>
+
+<div class="content-box">
+
+    <h2>
+
+        Model Information
+
+    </h2>
+
+    <div class="library-card">
+
+        <h3>
+
+            Logistic Regression
+
+        </h3>
+
+        <p>
+
+            Machine Learning Model
+
+            <br>
+
+            TF-IDF Features
+
+            <br>
+
+            Fast Prediction
+
+        </p>
+
+    </div>
+
+    <div class="library-card">
+
+        <h3>
+
+            Support Vector Machine
+
+        </h3>
+
+        <p>
+
+            Machine Learning Model
+
+            <br>
+
+            High Accuracy
+
+            <br>
+
+            TF-IDF Features
+
+        </p>
+
+    </div>
+
+    <div class="library-card">
+
+        <h3>
+
+            Bidirectional LSTM
+
+        </h3>
+
+        <p>
+
+            Artificial Neural Network
+
+            <br>
+
+            Deep Learning
+
+            <br>
+
+            Sequential Text Processing
+
+        </p>
+
+    </div>
+
+</div>
+
+<div class="content-box">
+
+    <h2>
+
+        Project Insights
+
+    </h2>
+
+    <div class="library-card">
+
+        <p>
+
+            This dashboard provides
+            an overview of sentiment
+            distribution and compares
+            Machine Learning models
+            against Artificial Neural
+            Networks.
+
+        </p>
+
+        <p>
+
+            The ANN model learns
+            contextual information
+            from sequences while
+            Logistic Regression
+            and SVM use TF-IDF
+            feature vectors.
+
+        </p>
+
+    </div>
+
+</div>
+
+<footer>
+
+    <p>
+
+        Muhammad Saad Malik
+
+    </p>
+
+    <p>
+
+        SentimentIQ
+
+    </p>
+
+    <p>
+
+        Artificial Neural Networks &
+        Machine Learning Project
+
+    </p>
+
+</footer>
+```
+<script>
+
+const positiveCount = Number("{{ positive_count }}");
+const negativeCount = Number("{{ negative_count }}");
+const neutralCount = Number("{{ neutral_count }}");
+
+const sentimentCtx =
+document.getElementById(
+"sentimentChart"
+);
+
+new Chart(
+sentimentCtx,
+{
+    type: "pie",
+
+    data: {
+
+        labels: [
+            "Positive",
+            "Negative",
+            "Neutral"
+        ],
+
+        datasets: [
+            {
+                data: [
+                    positiveCount,
+                    negativeCount,
+                    neutralCount
+                ]
+            }
+        ]
+    }
+}
+);
+
+const modelCtx =
+document.getElementById(
+"modelChart"
+);
+
+new Chart(
+modelCtx,
+{
+    type: "bar",
+
+    data: {
+
+        labels: [
+
+            "Logistic Regression",
+
+            "SVM",
+
+            "Bi-LSTM"
+
+        ],
+
+        datasets: [
+
+            {
+                label: "Accuracy %",
+
+                data: [
+
+                    82,
+
+                    86,
+
+                    88
+
+                ]
+            }
+
+        ]
+    }
+}
+);
+
+</script>
+
+const modelCtx =
+document.getElementById(
+"modelChart"
+);
+
+new Chart(
+modelCtx,
+{
+    type: "bar",
+
+    data: {
+
+        labels: [
+
+            "Logistic Regression",
+
+            "SVM",
+
+            "Bi-LSTM"
+
+        ],
+
+        datasets: [
+
+            {
+                label: "Accuracy %",
+
+                data: [
+
+                    82,
+
+                    86,
+
+                    88
+
+                ]
+            }
+
+        ]
+    }
+}
+);
+
+</script>
+
+</body>
+
+</html>

@@ -9,5 +9,7 @@ dataset/
 
 *.keras
 *.h5
+*.pkl
 
 .env
+.DS_Store
